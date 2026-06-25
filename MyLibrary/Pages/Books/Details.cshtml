@@ -1,0 +1,22 @@
+﻿@page "{id:int}"
+@model MyLibrary.Pages.Books.DetailsModel
+@{
+    ViewData["Title"] = "Book Details";
+}
+
+<h2>Book Information</h2>
+
+<div style="background: white; padding: 25px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); margin-bottom: 20px; max-width: 600px;">
+    <p style="font-size: 18px; margin: 8px 0;"><strong>ID:</strong> @Model.CurrentBook?.Id</p>
+    <p style="font-size: 18px; margin: 8px 0;"><strong>Title:</strong> "@Model.CurrentBook?.Title"</p>
+    <p style="font-size: 18px; margin: 8px 0;"><strong>Author:</strong> @Model.CurrentBook?.Author</p>
+    <p style="font-size: 18px; margin: 8px 0;"><strong>Genre:</strong> @Model.CurrentBook?.Genre</p>
+    <p style="font-size: 18px; margin: 8px 0;">
+        <strong>Status:</strong>
+        <span style="color: @(Model.CurrentBook!.IsAvailable ? "green" : "red")">
+            @(Model.CurrentBook.IsAvailable ? "Available" : "Checked Out")
+        </span>
+    </p>
+</div>
+
+<a asp-page="/Books/Index" class="btn btn-secondary">Back to List</a>

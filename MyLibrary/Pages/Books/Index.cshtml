@@ -1,0 +1,36 @@
+﻿@page
+@model MyLibrary.Pages.Books.IndexModel
+@{
+    ViewData["Title"] = "Book list";
+}
+
+<div style="display: flex; justify-content: space-between; align-items: center;">
+    <h2>Catalog in library</h2>
+    <a asp-page="/Books/Create" class="btn" style="background-color: #28a745;"> Add Book</a>
+</div>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Title</th>
+            <th>Author</th>
+            <th>Genre</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var book in Model.Books)
+        {
+            <tr>
+                <td>@book.Id</td>
+                <td><strong>@book.Title</strong></td>
+                <td>@book.Author</td>
+                <td>@book.Genre</td>
+                <td>
+                    <a asp-page="/Books/Details" asp-route-id="@book.Id" class="btn btn-secondary" style="padding: 4px 10px; font-size: 14px;">Details</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

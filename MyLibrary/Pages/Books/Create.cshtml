@@ -1,0 +1,37 @@
+﻿@page
+@model MyLibrary.Pages.Books.CreateModel
+@{
+    ViewData["Title"] = "Add a book";
+}
+
+<h2>Add a new book to the collection</h2>
+
+<form method="post" style="margin-top: 20px;">
+    <div class="form-group">
+        <label asp-for="NewBook.Title"></label>
+        <input asp-for="NewBook.Title" />
+        <span asp-validation-for="NewBook.Title" class="error-msg"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NewBook.Author"></label>
+        <input asp-for="NewBook.Author" />
+        <span asp-validation-for="NewBook.Author" class="error-msg"></span>
+    </div>
+
+    <div class="form-group">
+        <label asp-for="NewBook.Genre"></label>
+        <input asp-for="NewBook.Genre" />
+        <span asp-validation-for="NewBook.Genre" class="error-msg"></span>
+    </div>
+
+    <div style="margin-top: 25px;">
+        <button type="submit" class="btn" style="background-color: #28a745;">Save Book</button>
+        <a asp-page="/Books/Index" class="btn btn-secondary" style="margin-left: 10px;">Cancel</a>
+    </div>
+</form>
+
+@section Scripts {
+   
+    <partial name="_ValidationScriptsPartial" />
+}
